@@ -1,0 +1,901 @@
+/* =========================================
+   GIFFLOWER
+   ========================================= */
+
+:root {
+
+    --navy: #102a43;
+    --navy-light: #243b53;
+    --blue: #1f5f99;
+    --blue-hover: #174a78;
+
+    --background: #f4f7fb;
+    --white: #ffffff;
+
+    --text: #243b53;
+    --muted: #829ab1;
+
+    --border: #d9e2ec;
+
+    --green: #198754;
+    --green-bg: #eaf7ef;
+
+    --red: #c0392b;
+
+    --shadow:
+        0 4px 18px rgba(16, 42, 67, 0.08);
+}
+
+
+/* =========================================
+   RESET
+   ========================================= */
+
+* {
+
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+
+}
+
+
+body {
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background: var(--background);
+    color: var(--text);
+
+}
+
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+.header {
+
+    min-height: 80px;
+
+    padding:
+        16px
+        clamp(20px, 5vw, 70px);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: var(--navy);
+    color: white;
+
+    box-shadow: var(--shadow);
+
+}
+
+
+.header h1 {
+
+    font-size: 27px;
+    letter-spacing: 2px;
+
+}
+
+
+.header p {
+
+    margin-top: 2px;
+
+    color: #bcccdc;
+
+    font-size: 14px;
+
+}
+
+
+.header-actions {
+
+    display: flex;
+    gap: 10px;
+
+}
+
+
+/* =========================================
+   BOTONES
+   ========================================= */
+
+button {
+
+    font-family: inherit;
+
+}
+
+
+.btn-principal,
+.btn-secundario,
+.btn-agregar-cliente {
+
+    border: 0;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    transition:
+        background 0.15s,
+        transform 0.1s;
+
+}
+
+
+.btn-principal {
+
+    padding: 11px 22px;
+
+    background: var(--blue);
+    color: white;
+
+}
+
+
+.btn-principal:hover {
+
+    background: var(--blue-hover);
+
+}
+
+
+.btn-secundario {
+
+    padding: 10px 20px;
+
+    background: transparent;
+    color: white;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.4);
+
+}
+
+
+.btn-secundario:hover {
+
+    background:
+        rgba(255, 255, 255, 0.08);
+
+}
+
+
+button:active {
+
+    transform: translateY(1px);
+
+}
+
+
+/* =========================================
+   CONTENEDOR
+   ========================================= */
+
+.contenedor {
+
+    width: min(1500px, 95%);
+
+    margin:
+        28px
+        auto
+        80px;
+
+}
+
+
+/* =========================================
+   ENCABEZADO VENTA
+   ========================================= */
+
+.encabezado-venta {
+
+    margin-bottom: 18px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+}
+
+
+.encabezado-venta h2 {
+
+    margin-top: 3px;
+
+    font-size: 25px;
+
+}
+
+
+.etiqueta {
+
+    color: var(--blue);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+
+}
+
+
+.atajos {
+
+    display: flex;
+    gap: 18px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+}
+
+
+kbd {
+
+    padding: 3px 6px;
+
+    border: 1px solid var(--border);
+    border-radius: 4px;
+
+    background: white;
+
+    color: var(--navy);
+
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.08);
+
+}
+
+
+/* =========================================
+   CLIENTE
+   ========================================= */
+
+.cliente-card {
+
+    margin-bottom: 18px;
+
+    padding: 22px;
+
+    background: var(--white);
+
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+
+}
+
+
+.cliente-superior {
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.numero-cliente {
+
+    min-width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: var(--navy);
+    color: white;
+
+    font-weight: 700;
+
+}
+
+
+.nombre-cliente {
+
+    flex: 1;
+
+    height: 44px;
+
+    padding: 0 13px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 7px;
+
+    font-size: 17px;
+
+    outline: none;
+
+}
+
+
+.nombre-cliente:focus {
+
+    border-color: var(--blue);
+
+    box-shadow:
+        0 0 0 3px rgba(31, 95, 153, 0.11);
+
+}
+
+
+.eliminar-cliente {
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--red);
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+}
+
+
+/* =========================================
+   TABLA
+   ========================================= */
+
+.tabla-wrapper {
+
+    overflow: visible;
+
+}
+
+
+.tabla-header,
+.fila-flor {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(260px, 4fr)
+        minmax(110px, 1fr)
+        minmax(130px, 1.3fr)
+        minmax(140px, 1.4fr)
+        42px;
+
+    gap: 8px;
+
+    align-items: center;
+
+}
+
+
+.tabla-header {
+
+    margin-bottom: 7px;
+
+    padding: 10px 9px;
+
+    border-radius: 7px;
+
+    background: var(--navy);
+
+    color: white;
+
+    font-size: 14px;
+    font-weight: 600;
+
+}
+
+
+.fila-flor {
+
+    position: relative;
+
+    margin-bottom: 7px;
+
+}
+
+
+.fila-flor input {
+
+    width: 100%;
+    height: 43px;
+
+    padding: 0 11px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 6px;
+
+    outline: none;
+
+    font-size: 16px;
+
+}
+
+
+.fila-flor input:focus {
+
+    border-color: var(--blue);
+
+    box-shadow:
+        0 0 0 3px rgba(31, 95, 153, 0.09);
+
+}
+
+
+.fila-flor input[type="number"] {
+
+    text-align: right;
+
+}
+
+
+.precio,
+.importe {
+
+    background: #f7f9fc;
+
+}
+
+
+.importe {
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================
+   AUTOCOMPLETE
+   ========================================= */
+
+.celda-flor {
+
+    position: relative;
+
+}
+
+
+.sugerencias {
+
+    position: absolute;
+
+    z-index: 50;
+
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+
+    display: none;
+
+    max-height: 240px;
+
+    overflow-y: auto;
+
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 7px;
+
+    box-shadow:
+        0 10px 30px rgba(16, 42, 67, 0.17);
+
+}
+
+
+.sugerencias.activo {
+
+    display: block;
+
+}
+
+
+.sugerencia {
+
+    padding: 11px 12px;
+
+    cursor: pointer;
+
+    display: flex;
+    justify-content: space-between;
+
+}
+
+
+.sugerencia:hover,
+.sugerencia.seleccionada {
+
+    background: #edf4fb;
+
+}
+
+
+.sugerencia-precio {
+
+    color: var(--muted);
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================
+   ELIMINAR FILA
+   ========================================= */
+
+.btn-eliminar-fila {
+
+    width: 36px;
+    height: 36px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    cursor: pointer;
+
+    font-size: 20px;
+
+}
+
+
+.btn-eliminar-fila:hover {
+
+    background: #fff1f0;
+    color: var(--red);
+
+}
+
+
+/* =========================================
+   PIE DEL CLIENTE
+   ========================================= */
+
+.cliente-footer {
+
+    margin-top: 15px;
+
+    padding-top: 15px;
+
+    display: flex;
+    justify-content: flex-end;
+
+    border-top:
+        1px solid #edf2f7;
+
+}
+
+
+.total-cliente {
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+}
+
+
+.total-cliente span {
+
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+
+}
+
+
+.total-cliente strong {
+
+    color: var(--navy);
+
+    font-size: 23px;
+
+}
+
+
+/* =========================================
+   AGREGAR CLIENTE
+   ========================================= */
+
+.btn-agregar-cliente {
+
+    width: 100%;
+
+    margin-bottom: 26px;
+    padding: 14px;
+
+    background: transparent;
+    color: var(--blue);
+
+    border:
+        2px dashed #9fb3c8;
+
+}
+
+
+.btn-agregar-cliente:hover {
+
+    background: white;
+
+}
+
+
+/* =========================================
+   RESUMEN
+   ========================================= */
+
+.resumen-general {
+
+    padding: 26px;
+
+    background: white;
+
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+
+}
+
+
+.resumen-titulo {
+
+    margin-bottom: 24px;
+
+}
+
+
+.resumen-titulo h2 {
+
+    margin-top: 4px;
+
+}
+
+
+.resumen-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 16px;
+
+}
+
+
+.resumen-campo {
+
+    min-height: 125px;
+
+    padding: 18px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 9px;
+
+}
+
+
+.resumen-campo label {
+
+    display: block;
+
+    margin-bottom: 14px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    font-weight: 600;
+
+}
+
+
+.dinero {
+
+    color: var(--navy);
+
+    font-size: 27px;
+    font-weight: 700;
+
+}
+
+
+.input-dinero {
+
+    display: flex;
+    align-items: center;
+
+    height: 48px;
+
+    overflow: hidden;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 7px;
+
+}
+
+
+.input-dinero span {
+
+    padding-left: 12px;
+
+    font-weight: 600;
+
+}
+
+
+.input-dinero input {
+
+    width: 100%;
+
+    padding: 0 11px;
+
+    border: 0;
+    outline: none;
+
+    text-align: right;
+
+    font-size: 19px;
+
+}
+
+
+.ganancia {
+
+    border-color: #b7e4c7;
+
+    background: var(--green-bg);
+
+}
+
+
+.ganancia label {
+
+    color: var(--green);
+
+}
+
+
+.dinero-grande {
+
+    color: var(--green);
+
+    font-size: 31px;
+
+}
+
+
+.ganancia small {
+
+    display: block;
+
+    margin-top: 7px;
+
+    color: #5f7a69;
+
+}
+
+
+/* =========================================
+   TOAST
+   ========================================= */
+
+.toast {
+
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    transform:
+        translateY(20px);
+
+    padding: 13px 18px;
+
+    border-radius: 8px;
+
+    background: var(--navy);
+    color: white;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: 0.25s;
+
+    box-shadow: var(--shadow);
+
+}
+
+
+.toast.visible {
+
+    transform:
+        translateY(0);
+
+    opacity: 1;
+
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .resumen-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .atajos {
+
+        display: none;
+
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .header {
+
+        align-items: flex-start;
+        gap: 15px;
+
+        flex-direction: column;
+
+    }
+
+
+    .tabla-wrapper {
+
+        overflow-x: auto;
+
+    }
+
+
+    .tabla-header,
+    .fila-flor {
+
+        min-width: 720px;
+
+    }
+
+
+    .resumen-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}

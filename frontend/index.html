@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>GIFFLOWER</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/style.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- ===================================
+         CABECERA
+    ==================================== -->
+
+    <header class="header">
+
+        <div>
+
+            <h1>GIFFLOWER</h1>
+
+            <p>Control de ventas</p>
+
+        </div>
+
+        <div class="header-actions">
+
+            <button
+                type="button"
+                id="btnNuevaVenta"
+                class="btn-secundario"
+            >
+                Nueva venta
+            </button>
+
+            <button
+                type="button"
+                id="btnGuardar"
+                class="btn-principal"
+            >
+                Guardar
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ===================================
+         CONTENIDO
+    ==================================== -->
+
+    <main class="contenedor">
+
+
+        <!-- ===================================
+             TÍTULO
+        ==================================== -->
+
+        <section class="encabezado-venta">
+
+            <div>
+
+                <span class="etiqueta">
+                    Venta actual
+                </span>
+
+                <h2>
+                    Captura de clientes
+                </h2>
+
+            </div>
+
+            <div class="atajos">
+
+                <span>
+                    <kbd>Tab</kbd>
+                    avanzar
+                </span>
+
+                <span>
+                    <kbd>Enter</kbd>
+                    nueva flor
+                </span>
+
+                <span>
+                    <kbd>Ctrl</kbd> +
+                    <kbd>S</kbd>
+                    guardar
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===================================
+             CLIENTES DINÁMICOS
+        ==================================== -->
+
+        <section id="clientes"></section>
+
+
+        <!-- ===================================
+             AGREGAR CLIENTE
+        ==================================== -->
+
+        <button
+            id="btnAgregarCliente"
+            type="button"
+            class="btn-agregar-cliente"
+        >
+            + Agregar otro cliente
+        </button>
+
+
+        <!-- ===================================
+             RESUMEN FINAL
+        ==================================== -->
+
+        <section class="resumen-general">
+
+            <div class="resumen-titulo">
+
+                <div>
+
+                    <span class="etiqueta">
+                        Resumen
+                    </span>
+
+                    <h2>
+                        Total de la venta
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="resumen-grid">
+
+                <div class="resumen-campo subtotal">
+
+                    <label>
+                        Ganancia
+                    </label>
+
+                    <div
+                        class="dinero"
+                        id="subtotalGeneral"
+                    >
+                        $0.00
+                    </div>
+
+                </div>
+
+
+                <div class="resumen-campo">
+
+                    <label for="flete">
+                        Flete
+                    </label>
+
+                    <div class="input-dinero">
+
+                        <span>$</span>
+
+                        <input
+                            id="flete"
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            value="0"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="resumen-campo">
+
+                    <label for="gastos">
+                        Gastos operativos
+                    </label>
+
+                    <div class="input-dinero">
+
+                        <span>$</span>
+
+                        <input
+                            id="gastos"
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            value="0"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="resumen-campo ganancia">
+
+                    <label>
+                        Ganancia real
+                    </label>
+
+                    <div
+                        class="dinero dinero-grande"
+                        id="gananciaReal"
+                    >
+                        $0.00
+                    </div>
+
+                    <small>
+                        Ganancia − flete − gastos
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ===================================
+         NOTIFICACIÓN
+    ==================================== -->
+
+    <div
+        id="toast"
+        class="toast"
+    ></div>
+
+
+    <script src="/js/app.js"></script>
+
+</body>
+
+</html>
